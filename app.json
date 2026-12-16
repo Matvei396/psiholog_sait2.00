@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Я на члене",
+    "name": "PsychApp",
     "slug": "fedyk-",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,15 +8,17 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "splash": {
-      "backgroundColor": "#5b4fe0"
-    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#5b4fe0"
+        }
+      ]
+    ],
     "android": {
       "package": "com.anonymous.psychapp",
       "adaptiveIcon": {
-        "backgroundColor": "#5b4fe0"
-      },
-      "splash": {
         "backgroundColor": "#5b4fe0"
       }
     },
