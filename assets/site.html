@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Я на члене — психолог, запись онлайн</title>
+<meta name="claude:search" content="Сайт частного психолога с онлайн-записью на консультацию: выбор услуги, формата, дня и времени, форма и список своих записей. Есть дыхательное упражнение, мини-тест подбора формата, отзывы и вопросы-ответы. Тёплый спокойный дизайн, светлая и тёмная тема. Похоже на лендинг психотерапевта или коуча.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{--bg:#f4f3fb;--card:#fff;--ink:#23244d;--mute:#5d5f86;--line:#dcdcf0;--acc:#5b4fe0;--acc2:#ffc96b;--mint:#bfeadf;--rose:#ffd6d0;--on:#fff;
+--f:'Onest',system-ui,sans-serif;--d:'Unbounded','Onest',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15162e;--card:#1f2040;--ink:#ecebff;--mute:#a9aad0;--line:#34366a;--acc:#9a90ff;--acc2:#ffc96b;--mint:#1f4a49;--rose:#52303b;--on:#15162e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15162e;--card:#1f2040;--ink:#ecebff;--mute:#a9aad0;--line:#34366a;--acc:#9a90ff;--acc2:#ffc96b;--mint:#1f4a49;--rose:#52303b;--on:#15162e;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--d);line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(30px,6.5vw,56px)}h2{font-size:clamp(24px,4.5vw,36px)}h3{font-size:18px}
+p{margin:0 0 1em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:12px;height:64px}
+.logo{font:700 16px var(--d);margin-right:auto;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:10px;font-size:15px;white-space:nowrap}
+nav a:hover{background:var(--line);color:var(--ink)}
+@media(max-width:700px){nav{display:none}}
+.btn{font:500 16px var(--f);border:0;border-radius:14px;padding:13px 22px;cursor:pointer;background:var(--acc);color:var(--on);text-decoration:none;display:inline-block;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.ic{width:42px;height:42px;padding:0;border-radius:12px;font-size:18px}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding-top:36px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.hero p.l{font-size:19px;color:var(--mute);max-width:46ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.stats{display:flex;gap:26px;flex-wrap:wrap}
+.stats b{font:700 26px var(--d);display:block}.stats span{color:var(--mute);font-size:14px}
+.art{border-radius:40px 120px 40px 120px;background:var(--mint);padding:10px;overflow:hidden}
+.art svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.svc{display:flex;flex-direction:column;gap:6px}
+.svc .pr{font:700 22px var(--d);margin-top:auto}
+.svc .mt{color:var(--mute);font-size:14px}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+@media(max-width:800px){.br{grid-template-columns:1fr}}
+.breath{background:var(--ink);color:var(--bg);border-radius:32px;padding:36px 20px;text-align:center}
+.breath h2{color:var(--bg)}
+.orb{width:190px;height:190px;margin:20px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--acc2),var(--acc));display:grid;place-items:center;color:var(--on);font:700 18px var(--d);transform:scale(.6);transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1)}.orb.hold{transform:scale(1);transition-duration:.3s}.orb.out{transform:scale(.6);transition-duration:6s}
+.breath .btn{background:var(--bg);color:var(--ink)}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font:500 15px var(--f);border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 15px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.rev{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rev .card{min-width:min(300px,80%);scroll-snap-align:start}
+.rev .card:nth-child(odd){background:var(--rose)}.rev .card:nth-child(even){background:var(--mint)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500}
+details p{color:var(--mute);margin:8px 0 0}
+.bk{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
+@media(max-width:800px){.bk{grid-template-columns:1fr}}
+.lb{font-weight:700;margin:20px 0 8px;display:block}.lb:first-child{margin-top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.dc{display:flex;flex-direction:column;align-items:center;min-width:58px;line-height:1.25}
+.dc small{font-size:12px;opacity:.8}
+input,textarea{width:100%;font:400 16px var(--f);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input.bad{border-color:#e5484d}
+.sum{position:sticky;top:calc(80px + env(safe-area-inset-top,0px))}
+.sum dl{margin:0 0 16px}.sum dt{color:var(--mute);font-size:13px}.sum dd{margin:0 0 10px;font-weight:500}
+.ok{text-align:center}
+.ok .tick{width:72px;height:72px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 14px;animation:pop .5s}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.my{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.err{color:#e5484d;font-size:14px;min-height:20px;margin:6px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;transition:transform .3s;z-index:40;max-width:90%}
+#toast.on{transform:translate(-50%,0)}
+footer{padding:36px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;padding:20px}.md[hidden]{display:none}.md .card{max-width:340px;width:100%;text-align:center}h1,.logo{cursor:pointer}.rain{position:fixed;top:-40px;z-index:60;font-size:30px;pointer-events:none;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}html.disco{animation:disco 5s linear infinite}@keyframes disco{to{filter:hue-rotate(360deg)}}.md h3.t{font-size:14px;margin:16px 0 8px}.og{display:flex;flex-direction:column;gap:8px;margin:6px 0}.og small{color:var(--mute)}.chip.sm{padding:6px 11px;font-size:14px}.ga{font-weight:700;color:var(--acc);margin-top:4px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top">Я на члене</a>
+<nav><a href="#breath">Выдох</a><a href="#services">Услуги</a><a href="#quiz">Подбор</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></nav>
+<button class="btn o ic" id="th" aria-label="Сменить тему">🌓</button>
+<a class="btn" href="#book">Записаться</a>
+</div></header>
+
+<main id="top">
+<div class="w hero">
+<div>
+<h1>Разберёмся с тем, что давит, без спешки и оценок</h1>
+<p class="l">Расскажу честно за денюжку, или не скажу. Помогаю при тревоге, выгорании и когда «что-то не так». Онлайн и очно в Москве, смотря сколько денюжки.</p>
+<div class="row"><a class="btn" href="#book">Выбрать время</a><a class="btn o" href="#breath">Сначала подышать</a></div>
+<div class="stats"><div><b>9 лет</b><span>практики</span></div><div><b>1 200+</b><span>консультаций</span></div><div><b>4,9</b><span>средняя оценка</span></div></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 400 420"><circle cx="300" cy="90" r="46" fill="#ffc96b"/><path d="M0 330q100-60 200-20t200-40v150H0z" fill="#8fd3c1"/><path d="M0 370q120-50 230-10t170-20v80H0z" fill="#5b4fe0" opacity=".85"/><circle cx="170" cy="190" r="36" fill="#23244d"/><path d="M118 340q-6-100 52-120t52 120z" fill="#ff9f8f"/><path d="M300 360v-80M300 300q-34-8-40-46 34 4 40 46zM300 280q34-10 36-48-34 6-36 48z" stroke="#23244d" stroke-width="4" fill="#8fd3c1"/></svg>
+</div>
+</div>
+
+<section id="breath"><div class="w"><div class="breath">
+<h2>Минута для себя</h2>
+<p>Вдох 4 секунды, пауза, долгий выдох. Почему помогает, расскажу за денюжку, или не скажу. Но помогает.</p>
+<div class="orb" id="orb" aria-live="polite"><span id="bt">Готовы?</span></div>
+<button class="btn" id="bb">Начать</button>
+<p style="margin:14px 0 0;font-size:14px;opacity:.8" id="bc">Циклов: 0</p>
+</div></div></section>
+
+<section id="services"><div class="w">
+<h2>Меню удовольствий (18+)</h2>
+<div class="grid" id="sv"></div>
+</div></section>
+
+<section id="quiz"><div class="w"><div class="card q">
+<h2>Не знаете, с чего начать?</h2>
+<div id="qz"></div>
+</div></div></section>
+
+<section id="about"><div class="w br">
+<div class="art" style="background:var(--rose)" aria-hidden="true"><svg viewBox="0 0 400 300"><rect x="40" y="170" width="320" height="22" rx="11" fill="#23244d"/><path d="M80 170v-70h90v70" fill="#fff" stroke="#23244d" stroke-width="5"/><circle cx="270" cy="110" r="40" fill="#ffc96b"/><path d="M230 170q4-50 40-50t40 50z" fill="#5b4fe0"/><path d="M110 100q30-40 60 0" stroke="#8fd3c1" stroke-width="8" fill="none"/></svg></div>
+<div><h2>Как проходит работа</h2>
+<p>Как я работаю, расскажу за денюжку, или не скажу. Если коротко: цели, шаги и домашние задания, потому что сама жизнь не сделает их за вас.</p>
+<p>Всё, что вы расскажете, останется между нами, а за денюжку могу и забыть. Не подойдём друг другу, скажу честно и подскажу коллегу. Бесплатно, я не жадный.</p></div>
+</div></section>
+
+<section id="reviews"><div class="w"><h2>Что говорят клиенты</h2>
+<div class="rev">
+<div class="card"><p>Пришла с паническими атаками. Через два месяца впервые за год доехала в метро без таблеток.</p><b>Гам Бургер, 31</b></div>
+<div class="card"><p>Боялся, что будут «копаться в детстве». Оказалось, много практики и ясный план.</p><b>Си Ська, 38</b></div>
+<div class="card"><p>С мужем пришли на грани развода. Научились разговаривать, не крича. Остались вместе.</p><b>Пи Сюн, 34</b></div>
+<div class="card"><p>Онлайн-формат удобный, а ощущение такое, будто сидим в одной комнате.</p><b>Еба Нько, 27</b></div>
+<div class="card"><p>Боялся просить помощи, а после первой встречи впервые за месяц выспался.</p><b>Ван Дал, 29</b></div>
+</div></div></section>
+
+<section id="book"><div class="w">
+<h2>Запись на консультацию</h2>
+<div class="bk"><div class="card" id="bf">
+<span class="lb">1. Услуги (можно несколько)</span><div class="chips" id="bs"></div>
+<span class="lb">2. Формат</span><div class="chips" id="bfm"></div>
+<span class="lb">3. Дни (можно несколько)</span><div class="chips" id="bd"></div>
+<span class="lb">4. Время (можно несколько)</span><div class="chips" id="bt2"></div>
+<span class="lb">5. Контакты</span>
+<input id="nm" placeholder="Как к вам обращаться" autocomplete="given-name" style="margin-bottom:10px">
+<input id="ph" type="tel" placeholder="Телефон или Telegram" autocomplete="tel" style="margin-bottom:10px">
+<textarea id="cm" rows="2" placeholder="Что хотите обсудить (необязательно)"></textarea>
+<p class="err" id="er"></p>
+</div>
+<aside class="card sum">
+<h3>Ваша запись</h3>
+<dl><dt>Услуга</dt><dd id="s1">не выбрано</dd><dt>Формат</dt><dd id="s2">не выбрано</dd><dt>Дата и время</dt><dd id="s3">не выбрано</dd><dt>Стоимость</dt><dd id="s4">—</dd></dl>
+<div style="display:flex;gap:8px;margin-bottom:6px"><input id="pc" placeholder="Промокод" style="padding:10px 12px"><button class="btn o" id="pa" style="padding:10px 14px">OK</button></div><p class="err" id="pm" style="color:var(--acc);margin:0 0 12px"></p>
+<button class="btn" id="go" style="width:100%">Записаться</button>
+</aside></div>
+<div class="card ok" id="okc" hidden style="margin-top:20px"></div>
+<div class="card" style="margin-top:20px"><h3>Мои записи на этом устройстве</h3><div id="my"></div></div>
+</div></section>
+
+<section id="faq"><div class="w"><h2>Частые вопросы</h2>
+<details><summary>Сколько встреч понадобится?</summary><p><button class="btn o ans">Ответ психолога</button><span hidden><b>похабшина</b></span></p></details>
+<details><summary>Это конфиденциально?</summary><p><button class="btn o ans">Ответ психолога</button><span hidden><b>А я писю сосала</b></span></p></details>
+<details><summary>Можно перенести или отменить?</summary><p><button class="btn o ans">Ответ психолога</button><span hidden><b>Маме пожалуйста</b></span></p></details>
+<details><summary>Вы работаете с подростками?</summary><p><button class="btn o ans">Ответ психолога</button><span hidden><b>Мне похуй</b></span></p></details>
+<details><summary>Это замена врачу?</summary><p><button class="btn o ans">Ответ психолога</button><span hidden><b>Хуй</b></span></p></details>
+</div></section>
+</main>
+<footer><div class="w">© 2026 Я на члене, психолог. Сайт — демо-шаблон, честно и без денюжки. А вот это не шутка: если вы в остром кризисе, позвоните 112.<div style="margin-top:10px;font-size:10px;line-height:1.4;color:var(--mute);opacity:.6">Все услуги предоставляются. В данном сообщении исполняет ООО «Брадобрей», ip адрес 44.44.4444.1.</div></div></footer>
+<div class="md" id="md" hidden><div class="card" style="max-height:90vh;overflow:auto"><h3>чо надо блохастый?</h3><h3 class="t">Цвет сайта</h3><div class="chips" id="sw" style="justify-content:center"></div><div class="chips" style="justify-content:center;margin-top:10px;align-items:center"><input type="color" id="cc" value="#5b4fe0" aria-label="Свой цвет" style="width:64px;height:42px;padding:2px"><button class="chip" id="o-rc">🎲 Случайный</button></div><h3 class="t">Приколюхи</h3><div class="chips" style="justify-content:center"><button class="chip" id="o-th">🌓 Тема</button><button class="chip" id="o-fp">A+</button><button class="chip" id="o-fm">A−</button><button class="chip" id="o-dc" aria-pressed="false">🪩 Дискотека</button><button class="chip" id="o-cm" aria-pressed="false">🤡 Комик</button><button class="chip" id="o-rn">💩 Дождь</button><button class="chip" id="o-ad">📢 Реклама</button></div><h3 class="t">Сброс сайта</h3><input id="pw" type="password" inputmode="numeric" placeholder="Пароль (подсказка за денюжку)" style="margin-bottom:10px"><p class="err" id="pe"></p><button class="btn" id="rs" style="width:100%">Сброс сайта</button></div></div>
+<div class="md" id="ad" hidden style="z-index:70"><div class="card" style="position:relative;border:3px dashed #e5484d"><small style="color:var(--mute)">Реклама</small><h3>🔥 ГОРЯЧИЕ ПСИХОЛОГИ ВАШЕГО РАЙОНА!</h3><p>Скидка 99% только сегодня. Жми, пока не передумал!</p><button class="btn" id="adb" style="width:100%">Следующий слайд</button><p id="adt" style="color:var(--mute);margin:10px 0 0"></p><button class="btn o ic" id="adx" aria-label="Закрыть" style="display:none;position:absolute;top:8px;right:8px">✕</button></div></div>
+<div class="md" id="fk" hidden style="z-index:80;background:#7a0010"><div class="card" style="background:#111;color:#ff5a5a;border-color:#ff5a5a"><h3>😈</h3><p><b id="fkt"></b></p><button class="btn" id="fb" style="width:100%">← Вернуться на сайт</button></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const S=[{id:'a',n:'Лёгкий петтинг мозга',m:50,p:2500,d:'Знакомимся, флиртуем с вашими проблемами, без обязательств.',e:'💋'},
+{id:'b',n:'Проход вглубь (массаж ануса)',m:60,p:4500,d:'Аккуратно, с согласия и со смазкой из юмора добираемся до самого глубинного.',e:'🍑'},
+{id:'c',n:'Игры для двоих (с ролевыми переговорами)',m:90,p:6500,d:'Вдвоём учимся слышать друг друга лучше, чем в спальне.',e:'🔥'},
+{id:'d',n:'Срочный вызов (без прелюдий)',m:30,p:2000,d:'Накрыло прямо сейчас? Приступаем сразу, без долгих прелюдий.',e:'🚨'},
+{id:'e',n:'Фембойские услуги',m:60,p:5000000,d:'Нежно, с блёстками, с особым вниманием к активному слушанию.',e:'🎀'}];
+const F=['Онлайн','Очно, Москва'];
+const T=['10:00','11:30','13:00','15:00','16:30','18:00','19:30'];
+const st={s:[],f:null,d:[],t:[]};let promo=0;
+function pr(){document.querySelectorAll('.pr').forEach(e=>{const o=+e.dataset.p,n=Math.round(o*(100-promo)/100);e.textContent=promo?rub(o)+' → '+rub(n):rub(o)})}
+function tg(a,v){const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}
+const $=i=>document.getElementById(i);
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2800)}
+function ld(){try{return JSON.parse(localStorage.getItem('bk')||'[]')}catch(e){return[]}}
+function sv(a){try{localStorage.setItem('bk',JSON.stringify(a))}catch(e){}}
+let mem=ld();
+/* theme */
+$('th').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+/* services */
+const OPT={a:[['Сила нажатия на мозг',['Нежно','Средне','Сильно'],'Мозг не резиновый, решу по ходу сам'],['Сколько мыслей разбираем',['Одну','Пару','Все'],'Столько мыслей у тебя нет, не выдумывай']],b:[['Глубина входа',['Мелко','Средне','До упора'],'Сам решу'],['Размер',['S','M','XL'],'А тебя это ебать не должно']],c:[['Кто главный',['Я','Партнёр','Монетка'],'Главный тут я, это не обсуждается'],['Сколько посуды бьём',['Ноль','Пару тарелок','Весь сервиз'],'Посуду приносишь свою']],d:[['Скорость',['Быстро','Очень быстро','Мгновенно'],'Так быстро только в анекдотах бывает'],['Прелюдии',['Без них','Чуть-чуть','Мини'],'Прелюдии за денюжку, это отдельная услуга']],e:[['Вайб встречи',['Нежно','Уютно','Драматично'],'Вайб выбираю сам, не мешай'],['Сколько блёсток',['Одна','Две','Всё количество'],'Блёстки не входят в стоимость']]};
+function opts(id){return '<div class="og" data-id="'+id+'">'+OPT[id].map((g,i)=>'<div class="g" data-i="'+i+'"><small>'+g[0]+'</small><div class="chips">'+g[1].map(c=>'<button class="chip sm" aria-pressed="false">'+c+'</button>').join('')+'</div><div class="ga" hidden></div></div>').join('')+'<button class="btn o ov" style="padding:8px 14px;font-size:14px">Ввод</button></div>'}
+$('sv').innerHTML=S.map(s=>`<div class="card svc"><div style="font-size:30px">${s.e}</div><h3>${s.n}</h3><p style="margin:0">${s.d}</p><span class="mt">${s.m} минут</span>${opts(s.id)}<span class="pr" data-p="${s.p}">${rub(s.p)}</span><button class="btn o" data-s="${s.id}">Выбрать</button></div>`).join('');
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(!st.s.includes(b.dataset.s))st.s.push(b.dataset.s);draw();$('book').scrollIntoView();toast('Услуга выбрана')});
+document.querySelectorAll('.og').forEach(og=>{og.querySelectorAll('.g').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{g.querySelect
+                                                                                                                                         /* breathing */
+let bi=null,cy=0;const orb=$('orb');
+function ph(c,t,ms,next){orb.className='orb '+c;$('bt').textContent=t;bi=setTimeout(next,ms)}
+function cycle(){ph('in','Вдох',4000,()=>ph('hold','Пауза',2000,()=>ph('out','Выдох',6000,()=>{cy++;$('bc').textContent='Циклов: '+cy;cycle()})))}
+$('bb').onclick=()=>{if(bi){clearTimeout(bi);bi=null;orb.className='orb';$('bt').textContent='Готовы?';$('bb').textContent='Начать';if(cy>=3)toast('Хорошо получилось. Как самочувствие?')}else{cy=0;$('bc').textContent='Циклов: 0';$('bb').textContent='Остановить';cycle()}};
+/* quiz */
+const Q=[['Что беспокоит больше всего?',['Тревога и напряжение','Усталость, нет сил','Отношения','Накрыло прямо сейчас']],['Как вам удобнее?',['Из дома, онлайн','Лично, в кабинете']]];
+let qa=[];
+function qr(){const q=$('qz');if(qa.length<Q.length){const[t,o]=Q[qa.length];q.innerHTML=`<p>${t}</p><div class="opts">${o.map((x,i)=>`<button class="chip" data-i="${i}">${x}</button>`).join('')}</div>`;q.querySelectorAll('button').forEach(b=>b.onclick=()=>{qa.push(+b.dataset.i);qr()})}else{const id=['b','b','c','d'][qa[0]];const s=S.find(x=>x.id===id);q.innerHTML=`<p>Честный ответ обычно за денюжку, но так и быть, бесплатно: <b>${s.n}</b>, ${rub(s.p)}.</p><div class="row" style="margin:0"><button class="btn" id="qa">Записаться на это</button><button class="btn o" id="qx">Пройти заново</button></div>`;$('qa').onclick=()=>{st.s=[id];st.f=qa[1];draw();$('book').scrollIntoView()};$('qx').onclick=()=>{qa=[];qr()}}}
+qr();
+document.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{b.style.display='none';b.nextElementSibling.hidden=false});
+const md=$('md');
+function om(){md.hidden=false;$('pw').value='';$('pe').textContent='';$('pw').focus()}
+document.querySelector('.logo').onclick=e=>{e.preventDefault();om()};
+document.querySelector('h1').onclick=om;
+md.onclick=e=>{if(e.target===md)md.hidden=true};
+document.onkeydown=e=>{if(e.key==='Escape')md.hidden=true;if(e.key==='Enter'&&e.target.id==='pw')$('rs').click()};
+$('rs').onclick=()=>{if($('pw').value!=='0000'){$('pe').textContent='Неверный пароль, блохастый.';return}mem=[];sv(mem);cfg={};sc();try{localStorage.removeItem('bk');localStorage.removeItem('cl')}catch(e){}ap();renderMy();draw();$('okc').hidden=true;md.hidden=true;toast('Сайт сброшен')};
+let cfg={};try{cfg=JSON.parse(localStorage.getItem('cfg')||'{}')}catch(e){}
+function sc(){try{localStorage.setItem('cfg',JSON.stringify(cfg))}catch(e){}}
+function ap(){const r=document.documentElement;if(cfg.c){const n=parseInt(cfg.c.slice(1),16),l=.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255);r.style.setProperty('--acc',cfg.c);r.style.setProperty('--on',l>150?'#23244d':'#ffffff');$('cc').value=cfg.c}else{r.style.removeProperty('--acc');r.style.removeProperty('--on');$('cc').value='#5b4fe0'}
+document.body.style.fontSize=(cfg.fs||17)+'px';r.classList.toggle('disco',!!cfg.dc);document.body.style.fontFamily=cfg.cm?"'Comic Sans MS','Comic Neue',cursive":'';$('o-dc').setAttribute('aria-pressed',!!cfg.dc);$('o-cm').setAttribute('aria-pressed',!!cfg.cm)}
+['#5b4fe0','#e5484d','#12a594','#f76b15','#d6409f','#2b6cb0'].forEach(c=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-label','Цвет '+c);b.style.cssText='background:'+c+';width:36px;height:36px;padding:0;border-radius:50%';b.onclick=()=>{cfg.c=c;ap();sc()};$('sw').appendChild(b)});
+$('cc').oninput=e=>{cfg.c=e.target.value;ap();sc()};
+$('o-rc').onclick=()=>{cfg.c='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');ap();sc()};
+$('o-th').onclick=()=>$('th').click();
+$('o-fp').onclick=()=>{cfg.fs=Math.min(24,(cfg.fs||17)+1);ap();sc()};
+$('o-fm').onclick=()=>{cfg.fs=Math.max(13,(cfg.fs||17)-1);ap();sc()};
+$('o-dc').onclick=()=>{cfg.dc=!cfg.dc;ap();sc()};
+$('o-cm').onclick=()=>{cfg.cm=!cfg.cm;ap();sc()};
+$('o-rn').onclick=()=>{const E=['💩','🍑','🔥','🤡','🐸'];for(let i=0;i<30;i++){const s=document.createElement('span');s.className='rain';s.textContent=E[i%5];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}md.hidden=true};
+ap();
+const ad=$('ad'),fk=$('fk');
+function showAd(){ad.hidden=false;$('adx').style.display='none';let n=5;$('adt').textContent='Крестик появится через '+n;const iv=setInterval(()=>{n--;if(n>0)$('adt').textContent='Крестик появится через '+n;else{clearInterval(iv);$('adt').textContent='';$('adx').style.display='inline-block'}},1000)}
+let fs=0;const T0='Ваш ip адрес зафиксирован. Мы знаем, что вы читаете это вместо работы. Скидка -1090% на стыд.',T1='ааа не признал баран или Нахуй отсюда';
+function goFk(){ad.hidden=true;fs=0;$('fkt').textContent=T0;$('fb').textContent='Следующий слайд';fk.hidden=false}
+$('adx').onclick=goFk;$('adb').onclick=goFk;$('fb').onclick=()=>{if(fs===0){fs=1;$('fkt').textContent=T1;$('fb').textContent='← Вернуться на сайт'}else fk.hidden=true};
+$('o-ad').onclick=()=>{md.hidden=true;showAd()};
+setTimeout(showAd,4000);
+/* booking */
+const WD=['вс','пн','вт','ср','чт','пт','сб'],MO=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const days=[];for(let i=1,d=new Date();days.length<14;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==0)days.push(x)}
+const key=x=>x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate();
+const busy=(k,t)=>{let h=0;for(const c of k+t)h=(h*31+c.charCodeAt(0))%97;return h%3===0||mem.some(b=>b.k===k&&b.t===t)};
+function chips(id,items,sel,fn){const e=$(id);e.innerHTML=items.map((x,i)=>`<button class="chip ${x.c||''}" aria-pressed="${Array.isArray(sel)?sel.includes(x.v):sel===x.v}" data-v="${x.v}" ${x.off?'disabled':''}>${x.l}</button>`).join('');e.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(b.dataset.v))}
+function draw(){
+chips('bs',S.map(s=>({v:s.id,l:s.n})),st.s,v=>{tg(st.s,v);draw()});
+chips('bfm',F.map((f,i)=>({v:i,l:f})),st.f==null?null:String(st.f),v=>{st.f=v;draw()});
+chips('bd',days.map(x=>({v:key(x),l:`<span class="dc"><small>${WD[x.getDay()]}</small><b>${x.getDate()}</b><small>${MO[x.getMonth()]}</small></span>`})),st.d,v=>{tg(st.d,v);draw()});
+chips('bt2',T.map(t=>({v:t,l:t,off:!st.d.length||st.d.every(d=>busy(d,t))})),st.t,v=>{tg(st.t,v);draw()});
+if(!st.d.length)$('bt2').insertAdjacentHTML('afterbegin','<span style="color:var(--mute)">Сначала выберите день</span>');
+const sl=S.filter(x=>st.s.includes(x.id));
+$('s1').textContent=sl.length?sl.map(x=>x.n).join(', '):'не выбрано';
+$('s2').textContent=st.f==null?'не выбрано':F[st.f];
+const ds=days.filter(x=>st.d.includes(key(x))).map(x=>x.getDate()+' '+MO[x.getMonth()]);
+const n=st.d.length*st.t.length;
+$('s3').textContent=ds.length?ds.join(', ')+(st.t.length?' в '+[...st.t].sort().join(', '):''):'не выбрано';
+const tot=sl.reduce((a,x)=>a+x.p,0),cn=Math.max(n,1);$('s4').textContent=sl.length?(n>1?n+' зап. × '+rub(tot)+' = ':'')+(promo?(promo>0?'−'+promo:'+'+(-promo))+'% → ':'')+rub(Math.round(tot*cn*(100-promo)/100)):'—';pr()}
+draw();
+function renderMy(){const e=$('my');if(!mem.length){e.innerHTML='<p style="color:var(--mute);margin:0">Пока пусто. Записи появятся тут, а как их отменить, расскажу за денюжку, или не скажу.</p>';return}
+e.innerHTML=mem.map(b=>`<div class="my"><span><b>${b.n}</b><br><small style="color:var(--mute)">${b.w}, ${b.f}${b.p!=null?', '+rub(b.p):''}</small></span><button class="btn o" data-x="${b.id}">Отменить</button></div>`).join('');
+e.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(b.dataset.arm){b.dataset.arm='';b.textContent='Отменить';toast('А ХУЙ ТЕБЕ ИЗВРАЩЕНЕЦ')}else{b.dataset.arm=1;b.textContent='Точно отменить?';setTimeout(()=>{b.dataset.arm='';b.textContent='Отменить'},3000)}})}
+try{const c=JSON.parse(localStorage.getItem('cl')||'{}');if(c.nm)$('nm').value=c.nm;if(c.ph)$('ph').value=c.ph}catch(e){}
+function keep(){try{localStorage.setItem('cl',JSON.stringify({nm:$('nm').value.trim(),ph:$('ph').value.trim()}))}catch(e){}}
+$('nm').addEventListener('input',keep);$('ph').addEventListener('input',keep);
+const nz=s=>s.trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');const PC={};[['я нищиёб',50],['я ебаный нищиёб',65],['у меня 3 отца',99],['я богатый',-999]].forEach(([k,v])=>PC[nz(k)]=v);
+$('pa').onclick=()=>{const d=PC[nz($('pc').value)];if(d){promo=d;$('pm').textContent='Промокод принят: '+(d>0?'−'+d:'+'+(-d))+'%'}else{promo=0;$('pm').textContent='Нет такого промокода, нищеброд'}draw()};
+$('pc').addEventListener('keydown',e=>{if(e.key==='Enter')$('pa').click()});
+$('go').onclick=()=>{const er=$('er'),nm=$('nm'),ph=$('ph');nm.classList.remove('bad');ph.classList.remove('bad');
+const sl=S.filter(x=>st.s.includes(x.id));const s=sl.length?{n:sl.map(x=>x.n).join(' + ')}:null;
+if(!s||st.f==null||!st.d.length||!st.t.length){er.textContent='Выберите услугу, формат, день и время. Что именно не выбрали, подскажу за денюжку.';return}
+if(nm.value.trim().length<2){nm.classList.add('bad');er.textContent='Как вас звать-то? Зачем мне имя, расскажу за денюжку, или не скажу.';nm.focus();return}
+if(ph.value.replace(/\D/g,'').length<10&&!/^@\w{4,}/.test(ph.value.trim())){ph.classList.add('bad');er.textContent='Нужен телефон (10 цифр) или Telegram вида @name. Зачем, расскажу за денюжку, или не скажу.';ph.focus();return}
+er.textContent='';
+let cnt=0,skip=0;const ws=[];const pt=Math.round(sl.reduce((a,x)=>a+x.p,0)*(100-promo)/100);days.filter(x=>st.d.includes(key(x))).forEach(dd=>{[...st.t].sort().forEach(t=>{const k=key(dd);if(busy(k,t)){skip++;return}const w=dd.getDate()+' '+MO[dd.getMonth()]+' в '+t;mem.push({id:String(Date.now())+cnt,k,t,n:s.n,w,f:F[st.f],p:pt});ws.push(w);cnt++})});
+if(!cnt){er.textContent='Все выбранные слоты заняты, выбери другие.';return}
+sv(mem);const w=ws.join('; ');if(skip)toast('Занятых слотов пропущено: '+skip);
+$('okc').hidden=false;$('okc').innerHTML=`<div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#23244d" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3>А так тебя ждала зайка, по### мне на тебя</h3><p>${s.n}, ${w}, ${F[st.f].toLowerCase()}. К оплате: ${rub(pt*cnt)}. Подтвержу в течение часа, а за денюжку подтвержу сразу.</p><button class="btn o" id="cp">Скопировать детали</button>`;
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(`${s.n}, ${w}, ${F[st.f]}, ${rub(pt*cnt)}`);toast('Скопировано')}catch(e){toast('Не удалось скопировать')}};
+$('okc').scrollIntoView({block:'center'});
+st.t=[];st.d=[];$('cm').value='';renderMy();draw()};
+</script>
+</body>
+</html>
