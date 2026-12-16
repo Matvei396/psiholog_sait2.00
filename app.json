@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Я на члене",
+    "slug": "psych-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.anonymous.psychapp",
+      "adaptiveIcon": {
+        "backgroundColor": "#5b4fe0"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0c32fb31-90d5-48fa-b19d-0a0f78fcad18"
+      }
+    }
+  }
+}
