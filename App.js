@@ -50,14 +50,17 @@ export default function App() {
       <StatusBar style="light" />
       <WebView
         ref={webviewRef}
-        source={{ html: htmlContent, baseUrl: '' }}
+        source={{ html: htmlContent, baseUrl: 'https://localhost' }}
         originWhitelist={['*']}
         javaScriptEnabled={true}
         domStorageEnabled={true}
+        allowFileAccess={true}
         onShouldStartLoadWithRequest={(request) => {
           if (
+            request.url.startsWith('https://localhost') ||
             request.url.startsWith('about:blank') ||
-            request.url.startsWith('data:')
+            request.url.startsWith('data:') ||
+            request.url.startsWith('#')
           ) {
             return true;
           }
@@ -77,3 +80,4 @@ const styles = StyleSheet.create({
   webview: { flex: 1, backgroundColor: 'transparent' },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });
+  
