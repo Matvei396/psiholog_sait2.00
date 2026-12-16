@@ -7,13 +7,20 @@ import { Asset } from 'expo-asset';
 export default function App() {
   const webviewRef = React.useRef(null);
   const canGoBack = React.useRef(false);
-  const [localUri, setLocalUri] = React.useState(null);
+  const [htmlContent, setHtmlContent] = React.useState(null);
 
   React.useEffect(() => {
     (async () => {
-      const asset = Asset.fromModule(require('./assets/site.html'));
-      await asset.downloadAsync();
-      setLocalUri(asset.localUri || asset.uri);
+      try {
+        const asset = Asset.fromModule(require('./assets/site.html'));
+        await asset.downloadAsync();
+        const uri = asset.localUri || asset.uri;
+        const response = await fetch(uri);
+        const text = await response.text();
+        setHtmlContent(text);
+      } catch (e) {
+        console.error('Ошибка загрузки HTML:', e);
+      }
     })();
   }, []);
 
@@ -29,7 +36,7 @@ export default function App() {
     return () => sub.remove();
   }, []);
 
-  if (!localUri) {
+  if (!htmlContent) {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loading}>
@@ -41,12 +48,29 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar style="auto" />
+      <StatusBar style="light" />
       <WebView
         ref={webviewRef}
-        source={{ uri: localUri }}
+        source={{ html: htmlContent, baseUrl: '' }}
         originWhitelist={['*']}
-        onNavigationStateChange={(nav) => { canGoBack.current = nav.canGoBack; }}
+        javaScriptEnabled={true}
+        domStorageEnabled={true}
+        allowFileAccess={true}
+        allowUniversalAccessFromFileURLs={true}
+        onShouldStartLoadWithRequest={(request) => {
+          // Блокируем любые переходы на внешние сайты, оставляем только локальный контент
+          if (
+            request.url.startsWith('about:blank') ||
+            request.url.startsWith('data:') ||
+            request.url.startsWith('file://')
+          ) {
+            return true;
+          }
+          return false;
+        }}
+        onNavigationStateChange={(nav) => {
+          canGoBack.current = nav.canGoBack;
+        }}
         style={styles.webview}
       />
     </SafeAreaView>
@@ -58,3 +82,4 @@ const styles = StyleSheet.create({
   webview: { flex: 1, backgroundColor: 'transparent' },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });
+            
