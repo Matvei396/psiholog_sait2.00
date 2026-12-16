@@ -8,14 +8,9 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "plugins": [
-      [
-        "expo-splash-screen",
-        {
-          "backgroundColor": "#5b4fe0"
-        }
-      ]
-    ],
+    "splash": {
+      "backgroundColor": "#5b4fe0"
+    },
     "android": {
       "package": "com.anonymous.psychapp",
       "adaptiveIcon": {
