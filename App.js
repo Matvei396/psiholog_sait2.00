@@ -4,6 +4,16 @@ import { WebView } from 'react-native-webview';
 import { StatusBar } from 'expo-status-bar';
 import { Asset } from 'expo-asset';
 
+function readLocalFile(uri) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.onload = () => resolve(xhr.responseText);
+    xhr.onerror = () => reject(new Error('Failed to load local asset'));
+    xhr.open('GET', uri);
+    xhr.send();
+  });
+}
+
 export default function App() {
   const webviewRef = React.useRef(null);
   const canGoBack = React.useRef(false);
@@ -15,8 +25,7 @@ export default function App() {
         const asset = Asset.fromModule(require('./assets/site.html'));
         await asset.downloadAsync();
         const uri = asset.localUri || asset.uri;
-        const response = await fetch(uri);
-        const text = await response.text();
+        const text = await readLocalFile(uri);
         setHtmlContent(text);
       } catch (e) {
         console.error('Ошибка загрузки HTML:', e);
@@ -58,7 +67,6 @@ export default function App() {
         allowFileAccess={true}
         allowUniversalAccessFromFileURLs={true}
         onShouldStartLoadWithRequest={(request) => {
-          // Блокируем любые переходы на внешние сайты, оставляем только локальный контент
           if (
             request.url.startsWith('about:blank') ||
             request.url.startsWith('data:') ||
@@ -82,4 +90,3 @@ const styles = StyleSheet.create({
   webview: { flex: 1, backgroundColor: 'transparent' },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });
-            
